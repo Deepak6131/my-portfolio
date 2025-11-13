@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepak S | Software Test Engineer | Quality Assurance Portfolio</title>
+    <meta name="description"
+        content="Software Test Engineer portfolio showcasing expertise in manual testing, automation, and quality assurance">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="fixed inset-0 bg-gray-900 z-50 flex items-center justify-center">
+        <div class="text-center">
+            <div class="relative w-32 h-32 mx-auto mb-4">
+                <div class="absolute inset-0 border-4 border-blue-500 rounded-full"></div>
+                <div
+                    class="absolute inset-0 border-4 border-transparent border-t-blue-500 rounded-full loading-spinner">
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="text-2xl font-bold text-white">DS</span>
+                </div>
+            </div>
+            <p class="text-white text-lg">Testing Dashboard Loading...</p>
+            <div class="mt-4 flex justify-center space-x-2">
+                <div class="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
+                <div class="w-3 h-3 bg-blue-500 rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
+                <div class="w-3 h-3 bg-blue-500 rounded-full animate-pulse" style="animation-delay: 0.4s"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Easter Egg Bug -->
+    <div id="bugEasterEgg" class="bug-easter-egg hidden">🐛</div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-40 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold gradient-text">DS</div>
+            <button id="themeToggle"
+                class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">
+                <i class="fas fa-moon dark:hidden"></i>
+                <i class="fas fa-sun hidden dark:inline"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero"
+        class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-blue-900">
+        <!-- Particle Background -->
+        <div id="particleContainer" class="absolute inset-0"></div>
+
+        <div class="container mx-auto px-6 z-10 text-center">
+            <div class="fade-in">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-800 dark:text-white mb-4">
+                    <span id="typewriterText"></span>
+                    <span class="typewriter-cursor">|</span>
+                </h1>
+
+                <p class="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto fade-in"
+                    style="animation-delay: 0.5s">
+                    Ensuring software quality through meticulous testing and innovative automation solutions
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-4 mb-12 fade-in" style="animation-delay: 0.8s">
+                    <a href="#contact"
+                        class="ripple px-8 py-3 bg-blue-600 text-white rounded-full font-medium shadow-lg hover:bg-blue-700 transition-colors hover-lift">
+                        Hire Me
+                    </a>
+
+                    <a href="#" onclick="downloadResume()"
+                        class="ripple px-8 py-3 bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 rounded-full font-medium shadow-lg hover:shadow-xl transition-all flex items-center gap-2 hover-lift">
+                        <i class="fas fa-download"></i> Download Resume
+                    </a>
+                </div>
+            </div>
+
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <div class="w-6 h-10 border-2 border-gray-400 rounded-full flex justify-center">
+                    <div class="w-1 h-3 bg-gray-400 rounded-full mt-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800 dark:text-white fade-in">
+                About Me
+            </h2>
+
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 fade-in">
+                    <div class="relative">
+                        <div class="w-64 h-64 mx-auto rounded-full overflow-hidden border-4 border-blue-500 shadow-xl">
+                            <img src="./media/Passport Size Photo.jpeg" alt="Deepak S"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <!-- Fixed positioning for the name badge -->
+                        <div
+                            class="absolute bottom-0 right-20 w-24 h-24 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg border-4 border-white dark:border-gray-900">
+                            Deepak
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:w-1/2 fade-in" style="animation-delay: 0.2s">
+                    <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                        I'm a passionate Software Test Engineer with a keen eye for detail and a commitment to
+                        delivering high-quality software products. With expertise in both manual and automation testing,
+                        I help teams identify and resolve issues before they reach production.
+                    </p>
+
+                    <div class="mb-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-check text-green-500"></i>
+                            <span class="text-gray-700 dark:text-gray-300">Certified in Manual and Automation
+                                Testing</span>
+                        </div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-check text-green-500"></i>
+                            <span class="text-gray-700 dark:text-gray-300">Experienced in Agile methodologies</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check text-green-500"></i>
+                            <span class="text-gray-700 dark:text-gray-300">Strong problem-solving and analytical
+                                skills</span>
+                        </div>
+                    </div>
+
+                    <div class="h-48 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-laptop-code text-4xl text-blue-500 mb-2"></i>
+                            <p class="text-gray-600 dark:text-gray-300">Testing in Action</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800 dark:text-white fade-in">
+                Skills & Expertise
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="skill-card bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6 hover-lift fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="text-3xl text-blue-500 mr-3"><i class="fas fa-tasks"></i></div>
+                        <h3 class="text-xl font-semibold text-gray-800 dark:text-white">Manual Testing</h3>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                        <div class="skill-bar bg-gradient-to-r from-blue-400 to-blue-600 h-3 rounded-full"
+                            data-width="95"></div>
+                    </div>
+                    <div class="text-right mt-1 text-sm text-gray-600 dark:text-gray-400">95%</div>
+                </div>
+
+                <div class="skill-card bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6 hover-lift fade-in"
+                    style="animation-delay: 0.1s">
+                    <div class="flex items-center mb-4">
+                        <div class="text-3xl text-blue-500 mr-3"><i class="fab fa-selenium"></i></div>
+                        <h3 class="text-xl font-semibold text-gray-800 dark:text-white">Selenium</h3>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                        <div class="skill-bar bg-gradient-to-r from-blue-400 to-blue-600 h-3 rounded-full"
+                            data-width="85"></div>
+                    </div>
+                    <div class="text-right mt-1 text-sm text-gray-600 dark:text-gray-400">85%</div>
+                </div>
+
+                <div class="skill-card bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6 hover-lift fade-in"
+                    style="animation-delay: 0.2s">
+                    <div class="flex items-center mb-4">
+                        <div class="text-3xl text-blue-500 mr-3"><i class="fas fa-database"></i></div>
+                        <h3 class="text-xl font-semibold text-gray-800 dark:text-white">SQL</h3>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                        <div class="skill-bar bg-gradient-to-r from-blue-400 to-blue-600 h-3 rounded-full"
+                            data-width="80"></div>
+                    </div>
+                    <div class="text-right mt-1 text-sm text-gray-600 dark:text-gray-400">80%</div>
+                </div>
+
+                <div class="skill-card bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6 hover-lift fade-in"
+                    style="animation-delay: 0.3s">
+                    <div class="flex items-center mb-4">
+                        <div class="text-3xl text-blue-500 mr-3"><i class="fab fa-java"></i></div>
+                        <h3 class="text-xl font-semibold text-gray-800 dark:text-white">Core Java</h3>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                        <div class="skill-bar bg-gradient-to-r from-blue-400 to-blue-600 h-3 rounded-full"
+                            data-width="75"></div>
+                    </div>
+                    <div class="text-right mt-1 text-sm text-gray-600 dark:text-gray-400">75%</div>
+                </div>
+
+                <div class="skill-card bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6 hover-lift fade-in"
+                    style="animation-delay: 0.4s">
+                    <div class="flex items-center mb-4">
+                        <div class="text-3xl text-blue-500 mr-3"><i class="fab fa-jira"></i></div>
+                        <h3 class="text-xl font-semibold text-gray-800 dark:text-white">JIRA</h3>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                        <div class="skill-bar bg-gradient-to-r from-blue-400 to-blue-600 h-3 rounded-full"
+                            data-width="70"></div>
+                    </div>
+                    <div class="text-right mt-1 text-sm text-gray-600 dark:text-gray-400">70%</div>
+                </div>
+
+                <div class="skill-card bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6 hover-lift fade-in"
+                    style="animation-delay: 0.5s">
+                    <div class="flex items-center mb-4">
+                        <div class="text-3xl text-blue-500 mr-3"><i class="fab fa-git-alt"></i></div>
+                        <h3 class="text-xl font-semibold text-gray-800 dark:text-white">Git</h3>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                        <div class="skill-bar bg-gradient-to-r from-blue-400 to-blue-600 h-3 rounded-full"
+                            data-width="60"></div>
+                    </div>
+                    <div class="text-right mt-1 text-sm text-gray-600 dark:text-gray-400">60%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800 dark:text-white fade-in">
+                Projects & Case Studies
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card bg-gray-50 dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden hover-lift cursor-pointer fade-in"
+                    onclick="openProjectModal(1)">
+                    <div class="h-48 bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                        <i class="fas fa-shopping-cart text-5xl text-blue-500"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800 dark:text-white">E-commerce App Testing</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Comprehensive testing of a full-stack
+                            e-commerce application</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 rounded-full text-sm">Selenium</span>
+                            <span
+                                class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 rounded-full text-sm">JIRA</span>
+                            <span
+                                class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 rounded-full text-sm">+2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card bg-gray-50 dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden hover-lift cursor-pointer fade-in"
+                    style="animation-delay: 0.1s" onclick="openProjectModal(2)">
+                    <div class="h-48 bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                        <i class="fas fa-bug text-5xl text-blue-500"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800 dark:text-white">Bug Tracking Demo</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Custom bug tracking system with automated issue
+                            detection</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 rounded-full text-sm">React</span>
+                            <span
+                                class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 rounded-full text-sm">Node.js</span>
+                            <span
+                                class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 rounded-full text-sm">+2</span>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800 dark:text-white fade-in">
+                Education & Certifications
+            </h2>
+
+            <div class="relative max-w-4xl mx-auto">
+                <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 timeline-line"></div>
+
+                <div class="timeline-item relative flex items-center mb-10 fade-in">
+                    <div class="w-5/12 text-right pr-8">
+                        <div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-lg">
+                            <div class="text-blue-500 font-semibold mb-1">2021 - 2024</div>
+                            <h3 class="text-xl font-semibold text-gray-800 dark:text-white mb-1">BSc Computer Science
+                            </h3>
+                            <div class="text-gray-600 dark:text-gray-400 mb-2">Theni Kammavar Sangam College of arts and
+                                Science</div>
+                            <p class="text-gray-600 dark:text-gray-300">Graduated with honors, specializing in Software
+                                Quality Assurance</p>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-500 rounded-full border-4 border-white dark:border-gray-900">
+                    </div>
+                </div>
+
+                <div class="timeline-item relative flex items-center mb-10 fade-in" style="animation-delay: 0.2s">
+                    <div class="w-5/12 ml-auto text-left pl-8">
+                        <div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-lg">
+                            <div class="text-blue-500 font-semibold mb-1">2025</div>
+                            <h3 class="text-xl font-semibold text-gray-800 dark:text-white mb-1">Certified in Manual
+                                Testing</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Completed Foundation Level certification </p>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-500 rounded-full border-4 border-white dark:border-gray-900">
+                    </div>
+                </div>
+
+                <div class="timeline-item relative flex items-center fade-in" style="animation-delay: 0.4s">
+                    <div class="w-5/12 text-right pr-8">
+                        <div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-lg">
+                            <div class="text-blue-500 font-semibold mb-1">2025</div>
+                            <h3 class="text-xl font-semibold text-gray-800 dark:text-white mb-1">Certified in Automation
+                                Testing</h3>
+                            <div class="text-gray-600 dark:text-gray-400 mb-2">Selenium WebDriver</div>
+                            <p class="text-gray-600 dark:text-gray-300">Advanced certification in test automation with
+                                Selenium</p>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-500 rounded-full border-4 border-white dark:border-gray-900">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800 dark:text-white fade-in">
+                Testimonials & Achievements
+            </h2>
+
+            <div class="max-w-3xl mx-auto">
+                <div id="testimonialCarousel" class="bg-gray-50 dark:bg-gray-800 rounded-lg p-8 shadow-lg fade-in">
+                    <div class="text-3xl text-blue-500 mb-4"></div>
+                    <p id="testimonialText" class="text-xl text-gray-700 dark:text-gray-300 mb-6 italic">
+                        I have completed a certification in software testing.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="text-center fade-in" style="animation-delay: 0.2s">
+                    <div class="text-4xl font-bold text-blue-500 mb-2">50+</div>
+                    <div class="text-gray-600 dark:text-gray-400">Test Cases Created</div>
+                </div>
+
+                <div class="text-center fade-in" style="animation-delay: 0.3s">
+                    <div class="text-4xl font-bold text-blue-500 mb-2">50+</div>
+                    <div class="text-gray-600 dark:text-gray-400">Bugs Identified</div>
+                </div>
+
+                <div class="text-center fade-in" style="animation-delay: 0.4s">
+                    <div class="text-4xl font-bold text-blue-500 mb-2">40%</div>
+                    <div class="text-gray-600 dark:text-gray-400">Testing Time Reduced</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800 dark:text-white fade-in">
+                Get In Touch
+            </h2>
+
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-white dark:bg-gray-900 rounded-lg shadow-lg p-8 fade-in">
+                    <form id="contactForm" onsubmit="handleContactForm(event)">
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-700 dark:text-gray-300 font-medium mb-2">
+                                Name
+                            </label>
+                            <input type="text" id="name" name="name" required
+                                class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-800 text-gray-800 dark:text-white" />
+                        </div>
+
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-700 dark:text-gray-300 font-medium mb-2">
+                                Email
+                            </label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-800 text-gray-800 dark:text-white" />
+                        </div>
+
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 dark:text-gray-300 font-medium mb-2">
+                                Message
+                            </label>
+                            <textarea id="message" name="message" required rows="5"
+                                class="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-800 text-gray-800 dark:text-white"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors ripple">
+                            Send Message
+                        </button>
+                    </form>
+
+                    <div id="formSuccess" class="hidden mt-4 p-4 bg-green-100 dark:bg-green-900 rounded-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span class="text-green-700 dark:text-green-300">Message sent successfully!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-center space-x-6 fade-in" style="animation-delay: 0.2s">
+                    <a href="https://www.linkedin.com/in/deepak-s-43a69629a" target="_blank"
+                        class="p-3 bg-white dark:bg-gray-900 rounded-full shadow-lg hover:shadow-xl transition-all hover-lift">
+                        <i class="fab fa-linkedin text-blue-600 text-xl"></i>
+                    </a>
+
+                    <a href="https://github.com/Deepak6131" target="_blank"
+                        class="p-3 bg-white dark:bg-gray-900 rounded-full shadow-lg hover:shadow-xl transition-all hover-lift">
+                        <i class="fab fa-github text-gray-800 dark:text-white text-xl"></i>
+                    </a>
+
+                    <a href="mailto:itsdeepak510@gmail.com"
+                        class="p-3 bg-white dark:bg-gray-900 rounded-full shadow-lg hover:shadow-xl transition-all hover-lift">
+                        <i class="fas fa-envelope text-gray-600 dark:text-gray-400 text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center">
+                        <span class="text-xl">Built with</span>
+                        <span class="mx-2 text-2xl animate-pulse-slow">💻</span>
+                        <span class="text-xl">by Deepak S</span>
+                    </div>
+                </div>
+
+                <div class="text-gray-400">
+                    © 2024 Deepak S. All rights reserved.
+                </div>
+            </div>
+        </div>
+
+        <button id="scrollTop"
+            class="fixed bottom-8 right-8 p-3 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 transition-all hidden"
+            onclick="scrollToTop()">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </footer>
+
+    <!-- Project Modal -->
+    <div id="projectModal"
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4 hidden">
+        <div class="bg-white dark:bg-gray-900 rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 id="modalTitle" class="text-2xl font-bold text-gray-800 dark:text-white">Project Title</h3>
+                    <button onclick="closeProjectModal()"
+                        class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+
+                <div class="h-48 bg-gray-200 dark:bg-gray-700 rounded-lg mb-6 flex items-center justify-center">
+                    <i class="fas fa-code text-5xl text-blue-500"></i>
+                </div>
+
+                <p id="modalDescription" class="text-gray-600 dark:text-gray-300 mb-6">Project description</p>
+
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold mb-2 text-gray-800 dark:text-white">Testing Approach</h4>
+                    <p id="modalApproach" class="text-gray-600 dark:text-gray-300">Testing approach details</p>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-2 text-gray-800 dark:text-white">Tools Used</h4>
+                    <div id="modalTools" class="flex flex-wrap gap-2">
+                        <!-- Tools will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
